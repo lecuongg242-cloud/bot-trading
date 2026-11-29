@@ -1,0 +1,96 @@
+{
+    "bot_name": "spot-dip-bot",
+    "trading_mode": "spot",
+    "dry_run": true,
+    "initial_state": "running",
+    "dry_run_wallet": 50,
+    "available_capital": 50,
+    "stake_currency": "USDT",
+    "stake_amount": "unlimited",
+    "tradable_balance_ratio": 0.99,
+    "max_open_trades": 4,
+    "fiat_display_currency": "USD",
+    "cancel_open_orders_on_exit": false,
+    "db_url": "sqlite:///user_data/tradesv3.spot_dip.dryrun.sqlite",
+    "unfilledtimeout": {
+        "entry": 15,
+        "exit": 10,
+        "exit_timeout_count": 0,
+        "unit": "minutes"
+    },
+    "entry_pricing": {
+        "price_side": "same",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+    "exit_pricing": {
+        "price_side": "same",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+    "order_types": {
+        "entry": "limit",
+        "exit": "limit",
+        "emergency_exit": "market",
+        "force_entry": "market",
+        "force_exit": "market",
+        "stoploss": "market",
+        "stoploss_on_exchange": false
+    },
+    "exchange": {
+        "name": "binance",
+        "key": "",
+        "secret": "",
+        "ccxt_config": {},
+        "ccxt_async_config": {},
+        "pair_whitelist": [
+            "PUMP/USDT",
+            "ZEC/USDT",
+            "ENA/USDT",
+            "WLD/USDT"
+        ],
+        "pair_blacklist": []
+    },
+    "pairlists": [
+        {
+            "method": "StaticPairList"
+        }
+    ],
+    "internals": {
+        "process_throttle_secs": 5
+    },
+    "api_server": {
+        "enabled": true,
+        "listen_ip_address": "127.0.0.1",
+        "listen_port": 8084,
+        "verbosity": "error",
+        "enable_openapi": false,
+        "jwt_secret_key": "DOI_CHUOI_BI_MAT",
+        "ws_token": "DOI_TOKEN",
+        "CORS_origins": [
+            "http://127.0.0.1:8080",
+            "http://localhost:8080"
+        ],
+        "username": "trader",
+        "password": "DOI_MAT_KHAU"
+    },
+    "telegram": {
+        "enabled": false,
+        "token": "TELEGRAM_BOT_TOKEN",
+        "chat_id": "TELEGRAM_CHAT_ID",
+        "notification_settings": {
+            "status": "on",
+            "warning": "on",
+            "startup": "on",
+            "entry": "off",
+            "entry_fill": "on",
+            "entry_cancel": "off",
+            "exit": "off",
+            "exit_fill": "on",
+            "exit_cancel": "off",
+            "protection_trigger": "on",
+            "protection_trigger_global": "on"
+        }
+    },
+    "custom_price_max_distance_ratio": 0.6
+}

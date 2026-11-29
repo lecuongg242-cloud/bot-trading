@@ -1,0 +1,137 @@
+{
+    "bot_name": "futures-dip-5x-5lenh-bot",
+    "trading_mode": "futures",
+    "margin_mode": "isolated",
+    "dry_run": true,
+    "initial_state": "running",
+    "dry_run_wallet": 100,
+    "available_capital": 100,
+    "stake_currency": "USDT",
+    "stake_amount": "unlimited",
+    "tradable_balance_ratio": 0.99,
+    "max_open_trades": 5,
+    "fiat_display_currency": "USD",
+    "cancel_open_orders_on_exit": false,
+    "db_url": "sqlite:///user_data/tradesv3.futures_dip5.dryrun.sqlite",
+    "unfilledtimeout": {
+        "entry": 15,
+        "exit": 10,
+        "exit_timeout_count": 0,
+        "unit": "minutes"
+    },
+    "entry_pricing": {
+        "price_side": "same",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+    "exit_pricing": {
+        "price_side": "same",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+    "order_types": {
+        "entry": "limit",
+        "exit": "limit",
+        "emergency_exit": "market",
+        "force_entry": "market",
+        "force_exit": "market",
+        "stoploss": "market",
+        "stoploss_on_exchange": true,
+        "stoploss_on_exchange_interval": 60
+    },
+    "exchange": {
+        "name": "binance",
+        "key": "",
+        "secret": "",
+        "ccxt_config": {},
+        "ccxt_async_config": {},
+        "pair_whitelist": [
+            "1000BONK/USDT:USDT",
+            "1000PEPE/USDT:USDT",
+            "AAVE/USDT:USDT",
+            "ADA/USDT:USDT",
+            "APT/USDT:USDT",
+            "ARB/USDT:USDT",
+            "ATOM/USDT:USDT",
+            "AVAX/USDT:USDT",
+            "BCH/USDT:USDT",
+            "BNB/USDT:USDT",
+            "CRV/USDT:USDT",
+            "DOGE/USDT:USDT",
+            "DOT/USDT:USDT",
+            "ENA/USDT:USDT",
+            "ETC/USDT:USDT",
+            "ETH/USDT:USDT",
+            "FET/USDT:USDT",
+            "FIL/USDT:USDT",
+            "HBAR/USDT:USDT",
+            "HYPE/USDT:USDT",
+            "INJ/USDT:USDT",
+            "JUP/USDT:USDT",
+            "LDO/USDT:USDT",
+            "LINK/USDT:USDT",
+            "LTC/USDT:USDT",
+            "NEAR/USDT:USDT",
+            "ONDO/USDT:USDT",
+            "OP/USDT:USDT",
+            "PENDLE/USDT:USDT",
+            "PUMP/USDT:USDT",
+            "RENDER/USDT:USDT",
+            "SEI/USDT:USDT",
+            "SOL/USDT:USDT",
+            "SUI/USDT:USDT",
+            "TAO/USDT:USDT",
+            "TIA/USDT:USDT",
+            "TRX/USDT:USDT",
+            "UNI/USDT:USDT",
+            "WIF/USDT:USDT",
+            "WLD/USDT:USDT",
+            "XLM/USDT:USDT",
+            "XRP/USDT:USDT",
+            "ZEC/USDT:USDT"
+        ],
+        "pair_blacklist": []
+    },
+    "pairlists": [
+        {
+            "method": "StaticPairList"
+        }
+    ],
+    "internals": {
+        "process_throttle_secs": 5
+    },
+    "api_server": {
+        "enabled": true,
+        "listen_ip_address": "127.0.0.1",
+        "listen_port": 8081,
+        "verbosity": "error",
+        "enable_openapi": false,
+        "jwt_secret_key": "DOI_CHUOI_BI_MAT",
+        "ws_token": "DOI_TOKEN",
+        "CORS_origins": [
+            "http://127.0.0.1:8080",
+            "http://localhost:8080"
+        ],
+        "username": "trader",
+        "password": "DOI_MAT_KHAU"
+    },
+    "telegram": {
+        "enabled": false,
+        "token": "TELEGRAM_BOT_TOKEN",
+        "chat_id": "TELEGRAM_CHAT_ID",
+        "notification_settings": {
+            "status": "on",
+            "warning": "on",
+            "startup": "on",
+            "entry": "off",
+            "entry_fill": "on",
+            "entry_cancel": "off",
+            "exit": "off",
+            "exit_fill": "on",
+            "exit_cancel": "off",
+            "protection_trigger": "on",
+            "protection_trigger_global": "on"
+        }
+    },
+    "custom_price_max_distance_ratio": 0.6
+}
