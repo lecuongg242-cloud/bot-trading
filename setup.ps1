@@ -29,7 +29,16 @@ foreach ($example in Get-ChildItem user_data -Filter 'config_*.example.json') {
 }
 New-Item -ItemType Directory -Force user_data\logs | Out-Null
 
+# Thu vien cho chuong trinh dong bo cua trang theo doi (can Node.js; bo qua neu chua cai).
+if (Get-Command npm -ErrorAction SilentlyContinue) {
+    Push-Location dashboard
+    npm ci --no-audit --no-fund
+    Pop-Location
+} else {
+    Write-Host 'Chua co Node.js: bo qua trang theo doi (cai Node.js 22+ roi chay lai setup.ps1 neu can).'
+}
+
 Write-Host ''
 Write-Host 'Xong. Khoi dong cac bot: .\start_all.ps1'
-Write-Host 'Giao dien web: http://127.0.0.1:8080 den 8084, ten dang nhap: trader'
+Write-Host 'Giao dien web: http://127.0.0.1:9080 den 9084, ten dang nhap: trader'
 if ($created) { Write-Host 'Mat khau: xem muc api_server.password trong user_data\config_spot.json' }

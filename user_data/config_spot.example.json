@@ -68,14 +68,14 @@
     "api_server": {
         "enabled": true,
         "listen_ip_address": "127.0.0.1",
-        "listen_port": 8080,
+        "listen_port": 9080,
         "verbosity": "error",
         "enable_openapi": false,
         "jwt_secret_key": "DOI_CHUOI_BI_MAT",
         "ws_token": "DOI_TOKEN",
         "CORS_origins": [
-            "http://127.0.0.1:8080",
-            "http://localhost:8080"
+            "http://127.0.0.1:9080",
+            "http://localhost:9080"
         ],
         "username": "trader",
         "password": "DOI_MAT_KHAU"

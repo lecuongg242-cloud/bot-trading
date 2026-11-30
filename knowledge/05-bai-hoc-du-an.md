@@ -127,6 +127,38 @@ Người dùng yêu cầu tối đa 5 lệnh, mỗi lệnh lớn hơn. Ví 100 U
 - **Bản short đối xứng** (người dùng yêu cầu thử, 29/11/2026): lệnh short chờ ở đỉnh 24 giờ + K × biên độ ngày, thoát khi giá về giữa vùng, cắt lỗ 15% theo giá, cùng 43 coin, tối đa 5 lệnh, ví 100 USDT, cả năm. Lỗ ở mọi biến thể: K = 0,7 ở 5x −87,6% (68 lệnh, 14 lần cắt lỗ, sụt giảm 89,8%); K = 0,5 ở 5x −96,5% (141 lệnh, 22 lần cắt lỗ); K = 1,0 ở 5x −67,8% (23 lệnh, 7 lần cắt lỗ); K = 0,7 ở 3x −67,3% (72 lệnh, 15 lần cắt lỗ). Chiều mua cùng điều kiện có 0–1 lần cắt lỗ. Không triển khai.
 - K = 0,7 chọn sau khi xem dữ liệu cùng năm (vùng 0,6–0,9 cho kết quả tương tự trong mô phỏng).
 
+## Phương pháp kiểu Photon Trading / Smart Money Concepts (30/11/2026) [Đo]
+
+Thử theo yêu cầu của người dùng sau khi tra kênh Photon Trading (xem file 03). Đây là mô phỏng riêng bằng Python trên nến 5 phút Binance Futures, không phải backtest Freqtrade. Phạm vi: 20 coin (10 coin lớn gồm cả BTC, 10 coin biến động mạnh), 01/12/2025 – 28/11/2026. Quy tắc chốt trước khi chạy:
+
+- **Hướng**: theo lần phá đỉnh/đáy gần nhất trên nến 4 giờ.
+- **Vùng vào lệnh**: chỉ mua khi mức bị quét nằm dưới 50% khoảng đỉnh–đáy 4 giờ, chỉ bán khi nằm trên.
+- **Quét thanh khoản**: giá thủng đáy/đỉnh 15 phút gần nhất.
+- **Xác nhận**: trong 3 giờ sau cú quét, nến 5 phút đóng cửa vượt đỉnh/đáy 5 phút gần nhất thì vào lệnh ở giá mở nến kế tiếp.
+- **Cắt lỗ và chốt lời**: cắt lỗ ở cực trị của cú quét. Đỉnh/đáy là cực trị của 5 nến, chỉ tính khi 2 nến bên phải đã đóng.
+- **Phí**: vào 0,05%, chốt lời 0,02%, cắt lỗ 0,05%.
+- **Khi mơ hồ**: nếu cùng một nến chạm cả cắt lỗ lẫn chốt lời thì tính cắt lỗ.
+- **Vốn**: mỗi lệnh rủi ro 1% tài khoản, đòn bẩy tối đa 10x.
+- **Chưa tính**: funding và trượt giá.
+
+| Biến thể | Lệnh | Thắng | R trung bình trước phí | Phí (R) | R trung bình sau phí | Tổng R | Sụt giảm (R) |
+|---|---|---|---|---|---|---|---|
+| A: chốt 3R | 6.774 | 26% | +0,042 | 0,122 | −0,080 | −542 | 598 |
+| B: chốt 5R | 5.335 | 17% | +0,039 | 0,124 | −0,085 | −454 | 600 |
+| C: 5R, dời cắt lỗ về giá vào khi lời 2R | 6.233 | 14% | +0,025 | 0,125 | −0,100 | −623 | 753 |
+| D: như B, chỉ vào lệnh 07–16 giờ UTC | 3.626 | 18% | +0,052 | 0,134 | −0,081 | −294 | 384 |
+
+- **Không có lợi thế ngay cả trước phí.** Nếu giá đi ngẫu nhiên, xác suất chạm +kR trước −1R là 1/(k+1): 25% với 3R, 16,7% với 5R. Tỷ lệ thắng đo được là 26% và 17%. [Toán]
+- **Phí nuốt khoảng 0,12R mỗi lệnh** vì cắt lỗ rất sát (trung vị 0,9% giá). Một lượt vào–ra tốn khoảng 0,1% giá, tức hơn 1/10 khoản rủi ro.
+- **Cả hai giai đoạn và cả hai nhóm coin đều lỗ.**
+  - Giai đoạn: 9 tháng đầu và 3 tháng cuối đều lỗ; 3 tháng cuối âm trước cả phí.
+  - Nhóm coin: coin lớn và coin biến động mạnh đều lỗ.
+- **Hai chiều**: chiều bán ít lỗ hơn chiều mua (A: −0,04R so với −0,13R mỗi lệnh) nhưng vẫn lỗ sau phí.
+- **Ba coin có lãi ở biến thể B** (ETH +62R, TAO +37R, PUMP +19R). Trong 20 coin không có lợi thế, vài coin dương nhờ ngẫu nhiên là bình thường. Chọn riêng 3 coin này là chọn theo kết quả.
+- Với rủi ro 1% mỗi lệnh, tổng R tương đương phần trăm tài khoản (cộng đơn): khoảng −450%, tức tài khoản cháy nhiều lần. Chuỗi thua dài nhất 60–78 lệnh.
+- **Giới hạn của phép thử**: không mô phỏng được vùng cung/cầu vẽ bằng mắt và các "quy tắc cá nhân" của người dạy. Bản này vào khoảng 0,7 lệnh mỗi coin mỗi ngày, nhiều hơn cách giao dịch chọn lọc của họ. Phép thử chỉ cho thấy khung cơ bản (hướng 4h + quét thanh khoản + xác nhận khung nhỏ) không có lợi thế trên crypto ở giai đoạn này. Nó không chứng minh được hay bác bỏ được phần phán đoán bằng mắt.
+- Mã mô phỏng không giữ trong dự án (thư mục tạm của phiên làm việc).
+
 ## Short đà giảm sau một đợt tăng mạnh
 
 Thử ngày 29/11/2026 theo ý tưởng của người dùng, trên 19 cặp Futures (9 coin lớn và 10 coin biến động mạnh), 2x, bot dùng 25 trong ví 50 USDT.
@@ -208,6 +240,16 @@ Thử ngày 29/11/2026. Chiến lược phá vỡ Futures, ví 100 USDT dùng h�
 - **Mất kết nối websocket (mã 1006)** thỉnh thoảng xuất hiện trong log; bot tự kết nối lại.
 - **Sau mỗi thay đổi cấu hình, chạy lại backtest** trước khi so sánh với số liệu cũ. Một thay đổi tưởng vô hại (thêm `available_capital`) đã làm lệch toàn bộ bảng so sánh Futures.
 - **Khi báo số liệu, nêu rõ điều kiện**: vốn bot được dùng, đòn bẩy, giai đoạn, nhóm coin.
+- **Khởi động 5 bot cùng lúc trên máy mới có thể hỏng ở lần đầu** [Đo, 30/11/2026]: các bot cùng tạo thư mục con trong `user_data` (`hyperopts`, `hyperopt_results`) và va nhau (`FileExistsError`), 3 bot Spot dừng ngay. Chạy lại `start_all.ps1` là lên; từ lần thứ hai thư mục đã có nên không lặp lại.
+- **API của bot có lúc trả lời chậm hơn 15 giây** [Đo, 30/11/2026]: lần đầu chương trình đồng bộ gọi bot Futures 10x bị quá thời gian chờ 15 giây, lần sau bình thường. Thời gian chờ trong `dashboard/sync/sync.mjs` đặt 30 giây.
+- **Lệnh chờ bị hủy thì Freqtrade xóa hẳn khỏi cơ sở dữ liệu của nó** (không giữ lại với trạng thái hủy), nên số thứ tự lệnh nhảy cóc. Chương trình đồng bộ cũng xóa theo.
+
+## Trang theo dõi (từ 30/11/2026)
+
+- Vercel không gọi thẳng được bot (bot chỉ nghe trên `127.0.0.1`). Cách làm: `dashboard/sync/sync.mjs` chạy trên máy có bot, ghi lên Postgres (Supabase), trang Next.js trên Vercel đọc từ đó. Trang chỉ xem, không có nút điều khiển bot; mở cổng API của bot ra mạng là rủi ro không cần thiết.
+- Bảng trong schema `public` của Supabase đọc/ghi được qua REST API bằng khóa công khai nếu chưa bật RLS. Ba bảng `monitor_*` đã bật RLS và không có policy, chỉ kết nối Postgres trực tiếp đọc/ghi được.
+- Kết nối qua pooler chế độ transaction của Supabase (cổng 6543) cần `prepare: false`; thư viện `postgres` bản 4 còn khuyên `max_pipeline: 1` với Supavisor cũ hơn 2.10.
+- Chỉ một máy được chạy chương trình đồng bộ, nếu không hai máy ghi đè số liệu của nhau.
 
 ## Trạng thái bot (29/11/2026)
 
@@ -215,12 +257,14 @@ Năm bot dry-run, mỗi bot ví ảo 50 USDT:
 
 | Bot | Cấu hình | Lớp chiến lược | Cổng |
 |---|---|---|---|
-| Spot, coin lớn | `config_spot.json` | `TrendBreakout` | 8080 |
-| Futures 5x, mua bằng lệnh chờ dưới đáy (43 coin, tối đa 5 lệnh, ví 100 USDT; từ chiều 29/11/2026, trước đó là 4 coin với `DipBuyFutures5x`; bản ưu tiên coin gần mức mua chạy thử vài phút tối 29/11/2026 rồi người dùng chọn quay lại) | `config_futures_dip.json` | `DipBuyFutures5xWide` | 8081 |
-| Spot, coin biến động mạnh | `config_spot_volatile.json` | `TrendBreakout` | 8082 |
-| Futures, coin biến động mạnh | `config_futures_volatile.json` | `TrendBreakoutFutures10x` | 8083 |
-| Spot, mua bằng lệnh chờ dưới đáy (PUMP, ZEC, ENA, WLD) | `config_spot_dip.json` | `DipBuy` | 8084 |
+| Spot, coin lớn | `config_spot.json` | `TrendBreakout` | 9080 |
+| Futures 5x, mua bằng lệnh chờ dưới đáy (43 coin, tối đa 5 lệnh, ví 100 USDT; từ chiều 29/11/2026, trước đó là 4 coin với `DipBuyFutures5x`; bản ưu tiên coin gần mức mua chạy thử vài phút tối 29/11/2026 rồi người dùng chọn quay lại) | `config_futures_dip.json` | `DipBuyFutures5xWide` | 9081 |
+| Spot, coin biến động mạnh | `config_spot_volatile.json` | `TrendBreakout` | 9082 |
+| Futures, coin biến động mạnh | `config_futures_volatile.json` | `TrendBreakoutFutures10x` | 9083 |
+| Spot, mua bằng lệnh chờ dưới đáy (PUMP, ZEC, ENA, WLD) | `config_spot_dip.json` | `DipBuy` | 9084 |
 
-Bot "Futures, coin lớn" (`config_futures.json`, `TrendBreakoutFutures`) đã dừng ngày 29/11/2026 theo lựa chọn của người dùng, để nhường cổng 8081 cho bản DipBuy 5x; hai lệnh dry-run đang mở của nó (AVAX, XRP) bị bỏ lại trong cơ sở dữ liệu cũ.
+Bot "Futures, coin lớn" (`config_futures.json`, `TrendBreakoutFutures`) đã dừng ngày 29/11/2026 theo lựa chọn của người dùng, để nhường cổng 9081 cho bản DipBuy 5x; hai lệnh dry-run đang mở của nó (AVAX, XRP) bị bỏ lại trong cơ sở dữ liệu cũ.
 
 Chưa có bot nào chạy tiền thật. Chưa có API key trong cấu hình.
+
+Ngày 30/11/2026 dự án được cài lại trên máy mới (Python 3.12 cài bằng winget cho tài khoản người dùng). Các bot bắt đầu dry-run lại từ đầu, lịch sử lệnh của máy cũ không chuyển theo. Cùng ngày, cổng giao diện web đổi từ 8080–8084 sang 9080–9084 theo yêu cầu của người dùng, để tránh trùng với chương trình khác.

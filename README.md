@@ -9,7 +9,7 @@ Hai bot chạy độc lập trên nến 15 phút, cùng một chiến lược b�
 | Đòn bẩy | Không | 2x (3x cho ETH, LINK, LTC để đủ giá trị lệnh tối thiểu 20 USDT), ký quỹ isolated |
 | Vốn bot được dùng | 50 USDT | 25 USDT (một nửa, để giảm mức sụt giảm) |
 | Số lệnh cùng lúc | Tối đa 4 | Tối đa 3 |
-| Giao diện web | http://127.0.0.1:8080 | http://127.0.0.1:8081 |
+| Giao diện web | http://127.0.0.1:9080 | http://127.0.0.1:9081 |
 | Cấu hình | `user_data/config_spot.json` | `user_data/config_futures.json` |
 
 **Trạng thái hiện tại: dry-run** (giá thật, tiền ảo, không cần API key).
@@ -56,11 +56,21 @@ Chạy lại backtest:
 
 **Dừng**: nhấn Ctrl+C trong cửa sổ của bot, hoặc đóng cửa sổ.
 
-**Xem kết quả**: mở http://127.0.0.1:8080 (Spot) hoặc http://127.0.0.1:8081 (Futures). Tên đăng nhập là `trader`, mật khẩu nằm ở mục `api_server.password` trong file cấu hình. Giao diện chỉ truy cập được từ chính máy này.
+**Xem kết quả**: mở http://127.0.0.1:9080 (Spot) hoặc http://127.0.0.1:9081 (Futures). Tên đăng nhập là `trader`, mật khẩu nằm ở mục `api_server.password` trong file cấu hình. Giao diện chỉ truy cập được từ chính máy này.
 
 **Log**: `user_data/logs/spot.log` và `user_data/logs/futures.log`.
 
 **Lưu ý**: bot chỉ chạy khi máy bật và cửa sổ bot còn mở. Sau khi khởi động lại máy phải chạy lại hai file `.ps1`. Nên tắt chế độ Sleep của Windows trong thời gian chạy.
+
+## Trang theo dõi trên mạng (Vercel)
+
+Trang web xem tình hình cả 5 bot từ điện thoại hoặc máy khác: trạng thái từng bot, số dư, lãi/lỗ, vị thế đang giữ, lệnh chờ mua, lệnh đã đóng và biểu đồ lãi/lỗ theo thời gian. Trang **chỉ xem**, không điều khiển được bot, và cần mật khẩu.
+
+Cách hoạt động: bot chỉ nghe trên `127.0.0.1` nên Vercel không gọi thẳng được. Chương trình đồng bộ (`run_sync.ps1`) chạy trên máy này, mỗi phút hỏi các bot rồi ghi số liệu lên cơ sở dữ liệu Postgres (Supabase); trang trên Vercel đọc từ đó. Khi máy tắt, trang vẫn mở được nhưng báo "Mất liên lạc với máy chạy bot" và hiện số liệu cũ.
+
+- Mã nguồn: thư mục `dashboard/` (Next.js). Hướng dẫn cài đặt chi tiết: [dashboard/README.md](dashboard/README.md).
+- Chuỗi kết nối cơ sở dữ liệu nằm trong file `.env.local` ở thư mục gốc (không đưa lên GitHub; mẫu ở `.env.example`).
+- `start_all.ps1` tự khởi động chương trình đồng bộ khi `.env.local` đã có `DATABASE_URL`. Nhật ký: `user_data/logs/sync.log`.
 
 ## Các lớp bảo vệ
 
@@ -74,7 +84,7 @@ Hai bot dry-run bổ sung chạy cùng chiến lược trên 10 coin biến đ�
 
 | | Spot | Futures |
 |---|---|---|
-| Giao diện web | http://127.0.0.1:8082 | http://127.0.0.1:8083 |
+| Giao diện web | http://127.0.0.1:9082 | http://127.0.0.1:9083 |
 | Cấu hình | `user_data/config_spot_volatile.json` | `user_data/config_futures_volatile.json` |
 | Khởi động | `run_spot_volatile.ps1` | `run_futures_volatile.ps1` |
 | Đòn bẩy | Không | 10x (lớp `TrendBreakoutFutures10x`) |
@@ -103,7 +113,7 @@ Bot dry-run thứ năm, chiến lược `DipBuy` trong `user_data/strategies/Dip
 
 | | |
 |---|---|
-| Giao diện web | http://127.0.0.1:8084 |
+| Giao diện web | http://127.0.0.1:9084 |
 | Cấu hình | `user_data/config_spot_dip.json` |
 | Khởi động | `run_spot_dip.ps1` |
 | Backtest 01/12/2025 – 28/11/2026 | +35,4%, 43 lệnh, 2 lần cắt lỗ, sụt giảm tối đa 7,4% |
@@ -111,11 +121,11 @@ Bot dry-run thứ năm, chiến lược `DipBuy` trong `user_data/strategies/Dip
 
 ### Bản Futures 5x của cùng chiến lược (43 coin, tối đa 5 lệnh)
 
-Bot này chạy ở cổng 8081 thay cho bot "Futures, coin lớn" (đã dừng vì không có lợi thế ổn định; `config_futures.json` và `run_futures.ps1` vẫn còn trong thư mục nhưng không nằm trong `start_all.ps1`). Từ chiều 29/11/2026 bot chuyển từ 4 coin sang 43 coin với tối đa 5 lệnh, theo yêu cầu "ít lệnh cùng lúc, mỗi lệnh lớn hơn".
+Bot này chạy ở cổng 9081 thay cho bot "Futures, coin lớn" (đã dừng vì không có lợi thế ổn định; `config_futures.json` và `run_futures.ps1` vẫn còn trong thư mục nhưng không nằm trong `start_all.ps1`). Từ chiều 29/11/2026 bot chuyển từ 4 coin sang 43 coin với tối đa 5 lệnh, theo yêu cầu "ít lệnh cùng lúc, mỗi lệnh lớn hơn".
 
 | | |
 |---|---|
-| Giao diện web | http://127.0.0.1:8081 |
+| Giao diện web | http://127.0.0.1:9081 |
 | Cấu hình | `user_data/config_futures_dip.json` (ví ảo 100 USDT, tối đa 5 lệnh, mỗi lệnh 1/5 vốn) |
 | Lớp chiến lược | `DipBuyFutures5xWide`: chỉ long, đòn bẩy 5x, ký quỹ isolated, đặt lệnh sâu hơn (K = 0,7), chọn 5 coin theo thứ tự trong danh sách |
 | Khởi động | `run_futures_dip.ps1` |
@@ -138,7 +148,7 @@ Lưu ý: mẫu chỉ có 43 lệnh; mức đặt lệnh 0,5 được chọn sau 
 
 Mã nguồn nằm ở https://github.com/lecuongg242-cloud/bot-trading (kho công khai).
 
-1. Cài [Python 3.12](https://www.python.org/downloads/) và [Git](https://git-scm.com/download/win).
+1. Cài [Python 3.12](https://www.python.org/downloads/) và [Git](https://git-scm.com/download/win). Nếu dùng trang theo dõi, cài thêm [Node.js](https://nodejs.org/) bản 22 trở lên.
 2. Mở PowerShell, chạy:
    ```powershell
    git clone https://github.com/lecuongg242-cloud/bot-trading.git
@@ -153,6 +163,7 @@ Những thứ **không** nằm trên GitHub và không chuyển sang máy mới:
 - File cấu hình thật `user_data/config_*.json` (chứa mật khẩu và có thể chứa API key). Nếu sau này chạy tiền thật, phải tự điền API key lại trên máy mới.
 - Lịch sử lệnh của bot (các file `tradesv3.*.sqlite`): máy mới bắt đầu dry-run từ đầu.
 - Dữ liệu giá để backtest (`user_data/data/`): tải lại bằng `freqtrade download-data` khi cần.
+- File `.env.local` (chuỗi kết nối cơ sở dữ liệu của trang theo dõi): chép lại bằng tay. Chỉ để **một** máy chạy chương trình đồng bộ, nếu không hai máy sẽ ghi đè số liệu của nhau.
 
 Khi chạy tiền thật, không chạy cùng một bot trên hai máy cùng lúc: hai bản sẽ đặt lệnh trùng nhau trên cùng tài khoản.
 

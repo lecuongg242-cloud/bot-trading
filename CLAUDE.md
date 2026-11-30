@@ -20,7 +20,8 @@ Khi học được điều mới đã kiểm chứng, cập nhật file tương 
 - `user_data/strategies/TrendBreakout.py`: chiến lược (Spot, Futures, Futures 10x).
 - `user_data/strategies/DipBuy.py`: chiến lược mua bằng lệnh chờ dưới đáy 24 giờ (Spot; Futures 5x bản 4 coin `DipBuyFutures5x` và bản 43 coin tối đa 5 lệnh `DipBuyFutures5xWide` đang chạy, và bản ưu tiên coin gần mức mua `DipBuyFutures5xNearest` đã thử rồi bỏ).
 - `user_data/config_*.json`: cấu hình từng bot. Chứa mật khẩu giao diện web và có thể chứa API key: không in nội dung ra, không đưa lên mạng.
-- `run_*.ps1`: khởi động từng bot; `start_all.ps1` khởi động tất cả (5 bot dry-run, cổng 8080–8084; danh sách trong `knowledge/05-bai-hoc-du-an.md`).
+- `run_*.ps1`: khởi động từng bot; `start_all.ps1` khởi động tất cả (5 bot dry-run, cổng 9080–9084; danh sách trong `knowledge/05-bai-hoc-du-an.md`).
+- `dashboard/`: trang theo dõi (Next.js 16, đưa lên Vercel) và chương trình đồng bộ `dashboard/sync/sync.mjs` (chạy bằng `run_sync.ps1`, ghi số liệu bot lên Postgres). Chuỗi kết nối nằm trong `.env.local` ở thư mục gốc (không đưa lên GitHub). Chi tiết trong `dashboard/README.md`. Next.js 16 khác bản cũ (middleware đổi thành `proxy.ts`...): đọc `dashboard/node_modules/next/dist/docs/` trước khi sửa.
 - `README.md`: hướng dẫn vận hành cho người dùng.
 - Git: kho công khai `github.com/lecuongg242-cloud/bot-trading`, nhánh `main`. `.gitignore` chặn `user_data/config_*.json`, dữ liệu, nhật ký và cơ sở dữ liệu; chỉ đưa lên các file mẫu `config_*.example.json` (đã thay mật khẩu bằng chữ giữ chỗ). Khi sửa cấu hình thật, cập nhật file mẫu tương ứng. `setup.ps1` và `requirements.txt` dùng để cài trên máy mới.
 
