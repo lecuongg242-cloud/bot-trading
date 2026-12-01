@@ -250,6 +250,12 @@ Thử ngày 29/11/2026. Chiến lược phá vỡ Futures, ví 100 USDT dùng h�
 - Bảng trong schema `public` của Supabase đọc/ghi được qua REST API bằng khóa công khai nếu chưa bật RLS. Ba bảng `monitor_*` đã bật RLS và không có policy, chỉ kết nối Postgres trực tiếp đọc/ghi được.
 - Kết nối qua pooler chế độ transaction của Supabase (cổng 6543) cần `prepare: false`; thư viện `postgres` bản 4 còn khuyên `max_pipeline: 1` với Supavisor cũ hơn 2.10.
 - Chỉ một máy được chạy chương trình đồng bộ, nếu không hai máy ghi đè số liệu của nhau.
+- **Đã triển khai 01/12/2026** [Đo]:
+  - Cơ sở dữ liệu: project Supabase `bot-trading-monitor`, vùng Singapore, đã tắt Data API (trang chỉ dùng kết nối Postgres).
+  - Máy bot (`.env.local`) dùng Session pooler cổng 5432. Kết nối trực tiếp `db.<ref>.supabase.co` chỉ có IPv6 nên không dùng.
+  - Trang: project Vercel `bot-trading-dashboard`, thư mục gốc `dashboard`, máy chủ ở Singapore (`dashboard/vercel.json`). Biến `DATABASE_URL` trên Vercel dùng Transaction pooler cổng 6543. Mỗi lần đẩy lên `main`, Vercel tự build lại.
+  - Bot Spot đôi khi mất khoảng 18 giây mới trả lời API, nằm trong mức chờ 30 giây của chương trình đồng bộ.
+  - Thư mục gốc kho có `requirements.txt`, nên khi nhập dự án Vercel nhận nhầm là FastAPI; phải chọn "Import single project" cho `dashboard`.
 
 ## Trạng thái bot (29/11/2026)
 
